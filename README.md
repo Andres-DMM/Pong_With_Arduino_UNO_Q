@@ -1,41 +1,52 @@
-UNO Q Two-Player Pong
-A two-player Pong-style game for the Arduino UNO Q. The built-in 8×13 LED matrix displays the paddles and ball. Four buttons move the paddles, six LEDs show the score, and a piezo buzzer plays game sounds.
+# UNO Q Two-Player Pong
 
-Hardware
-Arduino UNO Q
-4 pushbuttons
-6 LEDs
-6 current-limiting resistors (220–330 Ω)
-Passive piezo buzzer
-Breadboard and jumper wires
-Wiring
-Component	UNO Q pin	Connection
-Player 1 up button	D2	Button between D2 and GND
-Player 1 down button	D3	Button between D3 and GND
-Player 2 up button	D4	Button between D4 and GND
-Player 2 down button	D5	Button between D5 and GND
-Player 1 score LED 1	D6	D6 → resistor → LED anode; cathode → GND
-Player 1 score LED 2	D7	D7 → resistor → LED anode; cathode → GND
-Player 1 score LED 3	D8	D8 → resistor → LED anode; cathode → GND
-Player 2 score LED 1	D9	D9 → resistor → LED anode; cathode → GND
-Player 2 score LED 2	D10	D10 → resistor → LED anode; cathode → GND
-Player 2 score LED 3	D11	D11 → resistor → LED anode; cathode → GND
-Piezo buzzer positive	D12	Buzzer + to D12
-Piezo buzzer negative	GND	Buzzer − to GND
-The buttons use INPUT_PULLUP, so no external pull-up resistors are needed. Pressing a button connects its pin to GND. All components must share a GND connection. The LED matrix is built into the UNO Q and requires no external wiring.
+A two-player Pong-style game for the **Arduino UNO Q**. Gameplay is rendered on the built-in **8×13 LED matrix**, controlled with four pushbuttons, tracked with six score LEDs, and accompanied by sound effects from a passive piezo buzzer.
 
-Controls and gameplay
-Player 1 uses the buttons on D2 and D3.
-Player 2 uses the buttons on D4 and D5.
-The ball speeds up when a paddle hits it.
-The score LEDs light up as points are earned.
-The first player to reach 3 points wins.
-Press any button after the win animation to restart the match.
-Uploading and running
-Wire the buttons, LEDs, and buzzer as shown above.
-Open the C++ sketch in the Arduino IDE, select the UNO Q, and upload the sketch.
-The game uses the Arduino_LED_Matrix library for the built-in display.
-The App Lab Python runner is a separate part of the project. App.run(user_loop=loop) only works when loop is a Python function available to that Python app; it cannot directly call the loop() function inside the C++ sketch. The C++ game can run on its own on the UNO Q. To make a Python App Lab app control the game, add a communication bridge between the Python app and the C++ sketch.
+## Gameplay & Controls
 
-Video
-https://www.tiktok.com/@francheskitoll/video/7724522484141133074?_r=1&u_code=ei08lj8g2fl1l7&preview_pb=0&sharer_language=en&_d=f2kbj502gbmlbi&share_item_id=7724522484141133074&source=h5_m&timestamp=1798597925&user_id=7451343060715734021&sec_user_id=MS4wLjABAAAAkorQ9yPWLdVNNsJSCti0Exe9r62xFJ9J4R6PLPCbezjpmlobXO5gRr82o0bJsHSQ&social_share_type=0&utm_source=more&utm_campaign=client_share&utm_medium=android&share_iid=7722541136518760210&share_link_id=218a44a3-2fe6-4bdc-b29c-7c2381c468e2&share_app_id=1233&ugbiz_name=MAIN&ug_btm=b8727%2Cb2878&sp_root_share_link_id=218a44a3-2fe6-4bdc-b29c-7c2381c468e2&link_reflow_popup_iteration_sharer=%7B%22click_empty_to_play%22%3A1%2C%22dynamic_cover%22%3A1%2C%22follow_to_play_duration%22%3A-1.0%2C%22profile_clickable%22%3A1%7D&panel_source_v2=share_panel&share_enter_from=personal_homepage&item_author_type=1&enable_checksum=1&sp_level=1&sp_root_u=ei08lj8g2fl1l7&sp_root_d=f2kbj502gbmlbi
+- **Player 1 controls:** Buttons on **D2** (up) and **D3** (down)
+- **Player 2 controls:** Buttons on **D4** (up) and **D5** (down)
+- **Ball speed:** Increases each time a paddle hits the ball
+- **Scoring & win condition:** Score LEDs light up as points are earned; the first player to reach **3 points** wins
+- **Restart:** Press any button after the win animation finishes to start a new match
+
+## Hardware Requirements
+
+- Arduino UNO Q (built-in 8×13 LED matrix requires no external wiring)
+- 4× pushbuttons
+- 6× LEDs
+- 6× current-limiting resistors (220–330 Ω)
+- 1× passive piezo buzzer
+- Breadboard and jumper wires
+
+## Wiring
+
+All components must share a common `GND` connection. Pushbuttons use `INPUT_PULLUP` and connect their pin to `GND` when pressed, so external pull-up resistors are not needed.
+
+| Component | UNO Q Pin | Connection |
+| :--- | :--- | :--- |
+| Player 1 up button | `D2` | Button between `D2` and `GND` |
+| Player 1 down button | `D3` | Button between `D3` and `GND` |
+| Player 2 up button | `D4` | Button between `D4` and `GND` |
+| Player 2 down button | `D5` | Button between `D5` and `GND` |
+| Player 1 score LED 1 | `D6` | `D6` → resistor → LED anode; cathode → `GND` |
+| Player 1 score LED 2 | `D7` | `D7` → resistor → LED anode; cathode → `GND` |
+| Player 1 score LED 3 | `D8` | `D8` → resistor → LED anode; cathode → `GND` |
+| Player 2 score LED 1 | `D9` | `D9` → resistor → LED anode; cathode → `GND` |
+| Player 2 score LED 2 | `D10` | `D10` → resistor → LED anode; cathode → `GND` |
+| Player 2 score LED 3 | `D11` | `D11` → resistor → LED anode; cathode → `GND` |
+| Piezo buzzer (+) | `D12` | Buzzer `+` to `D12` |
+| Piezo buzzer (−) | `GND` | Buzzer `−` to `GND` |
+
+## Setup & Uploading
+
+1. Wire the buttons, LEDs, and buzzer according to the table above.
+2. Open the C++ sketch in the **Arduino IDE**, select the **UNO Q**, and upload it. The sketch uses the `Arduino_LED_Matrix` library for the built-in display.
+
+### Notes on Python App Lab
+
+The C++ game runs standalone on the UNO Q. The App Lab Python runner is separate: `App.run(user_loop=loop)` expects a Python function named `loop` and cannot directly invoke the `loop()` function inside your C++ sketch. If you want a Python App Lab app to control the game, add a communication bridge between the Python app and the C++ sketch.
+
+## Demo Video
+
+[Watch the gameplay video on TikTok](https://www.tiktok.com/@francheskitoll/video/7724522484141133074)
